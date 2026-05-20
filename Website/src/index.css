@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sentinel-accent-cyan: #06b6d4;
+  --sentinel-accent-blue: #2563eb;
+  --sentinel-danger: #e11d48;
+  --sentinel-warning: #d97706;
+  --sentinel-success: #059669;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+  --sentinel-page-bg: #06080d;
+  --sentinel-page-gradient:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(59, 130, 246, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 90% 10%,
+      rgba(139, 92, 246, 0.1),
+      transparent 60%
+    );
+  --sentinel-card-bg: rgba(10, 15, 26, 0.7);
+  --sentinel-card-border: rgba(255, 255, 255, 0.05);
+  --sentinel-card-hover-border: rgba(255, 255, 255, 0.1);
+  --sentinel-text-primary: #f1f5f9;
+  --sentinel-text-secondary: #e2e8f0;
+  --sentinel-text-muted: #94a3b8;
+  --sentinel-input-bg: rgba(13, 19, 32, 1);
+  --sentinel-input-border: rgba(255, 255, 255, 0.1);
+  --sentinel-muted-surface: rgba(255, 255, 255, 0.05);
+  --sentinel-muted-surface-hover: rgba(255, 255, 255, 0.1);
+  --sentinel-scrollbar: rgba(148, 163, 184, 0.15);
+  --sentinel-scrollbar-hover: rgba(148, 163, 184, 0.3);
+  --sentinel-grid-line: rgba(148, 163, 184, 0.06);
+  --sentinel-shadow-card:
+    0 1px 0 0 rgba(255, 255, 255, 0.03) inset,
+    0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+html:not(.dark) {
+  color-scheme: light;
+  --sentinel-page-bg: #f6f8fb;
+  --sentinel-page-gradient:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(37, 99, 235, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 90% 10%,
+      rgba(6, 182, 212, 0.05),
+      transparent 55%
+    );
+  --sentinel-card-bg: rgba(255, 255, 255, 0.94);
+  --sentinel-card-border: #dde5f0;
+  --sentinel-card-hover-border: #c5d0e0;
+  --sentinel-text-primary: #0f172a;
+  --sentinel-text-secondary: #475569;
+  --sentinel-text-muted: #64748b;
+  --sentinel-input-bg: #ffffff;
+  --sentinel-input-border: #dde5f0;
+  --sentinel-muted-surface: rgba(15, 23, 42, 0.06);
+  --sentinel-muted-surface-hover: rgba(15, 23, 42, 0.1);
+  --sentinel-scrollbar: rgba(15, 23, 42, 0.12);
+  --sentinel-scrollbar-hover: rgba(15, 23, 42, 0.22);
+  --sentinel-grid-line: rgba(15, 23, 42, 0.07);
+  --sentinel-shadow-card:
+    0 1px 0 0 rgba(255, 255, 255, 0.8) inset,
+    0 4px 24px -8px rgba(15, 23, 42, 0.12);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-feature-settings: "cv11", "ss01", "ss03";
+  background-color: var(--sentinel-page-bg);
+  background-image: var(--sentinel-page-gradient);
+  background-attachment: fixed;
+  color: var(--sentinel-text-primary);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--sentinel-scrollbar);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--sentinel-scrollbar-hover);
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--sentinel-muted-surface) 0%,
+    rgba(148, 163, 184, 0.14) 50%,
+    var(--sentinel-muted-surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 0.5rem;
+}
+
+html:not(.dark) .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.04) 0%,
+    rgba(15, 23, 42, 0.09) 50%,
+    rgba(15, 23, 42, 0.04) 100%
+  );
+  background-size: 200% 100%;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl backdrop-blur-sm;
+    background: var(--sentinel-card-bg);
+    border: 1px solid var(--sentinel-card-border);
+    box-shadow: var(--sentinel-shadow-card);
+  }
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+  .card-hover:hover {
+    border-color: var(--sentinel-card-hover-border);
+  }
+  html.dark .card-hover:hover {
+    @apply shadow-glow;
+  }
+  html:not(.dark) .card-hover:hover {
+    box-shadow: 0 4px 32px -12px rgba(37, 99, 235, 0.15);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+    border: 1px solid var(--sentinel-input-border);
+    background: var(--sentinel-muted-surface);
+    color: var(--sentinel-text-secondary);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply focus:ring-cyan-500/35 dark:focus:ring-accent-cyan/50;
+  }
+  .btn-primary {
+    @apply btn text-base-950 hover:brightness-110;
+    background: linear-gradient(
+      to bottom right,
+      var(--sentinel-accent-cyan),
+      var(--sentinel-accent-blue)
+    );
+    box-shadow: 0 4px 20px -4px rgba(6, 182, 212, 0.45);
+  }
+  html:not(.dark) .btn-primary {
+    box-shadow: 0 4px 20px -4px rgba(37, 99, 235, 0.35);
+  }
+
+  .btn-secondary {
+    @apply btn;
+    color: var(--sentinel-text-secondary);
+    border: 1px solid var(--sentinel-input-border);
+    background: var(--sentinel-muted-surface);
+  }
+  .btn-secondary:hover {
+    background: var(--sentinel-muted-surface-hover);
+  }
+
+  .btn-ghost {
+    @apply btn;
+    color: var(--sentinel-text-muted);
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--sentinel-muted-surface);
+  }
+
+  .input {
+    @apply w-full rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2;
+    @apply focus:border-cyan-500/50 focus:ring-cyan-500/15 dark:focus:border-accent-cyan/60 dark:focus:ring-accent-cyan/20;
+    background: var(--sentinel-input-bg);
+    border: 1px solid var(--sentinel-input-border);
+    color: var(--sentinel-text-primary);
+  }
+  .input::placeholder {
+    color: var(--sentinel-text-muted);
+    opacity: 0.85;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider;
+    color: var(--sentinel-text-muted);
+  }
+
+  .section-title {
+    @apply flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em];
+    color: var(--sentinel-text-muted);
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--sentinel-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sentinel-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}

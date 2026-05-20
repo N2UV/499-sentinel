@@ -1,0 +1,17 @@
+{
+  "specialists": [
+    {
+      "name": "unsw_nb15",
+      "binary_path": "unsw_nb15_binary.joblib",
+      "schema_path": "unsw_nb15_schema.json",
+      "metrics_path": "unsw_nb15_metrics.json",
+      "attack_path": "unsw_nb15_attack.joblib",
+      "preprocessor_path": "unsw_nb15_preprocessor.joblib",
+      "binary_macro_f1": 0.8987502032134962,
+      "attack_macro_f1": 0.5232624879269332,
+      "expected_columns_count": 39
+    }
+  ],
+  "min_route_confidence": 0.5,
+  "trained_at": "2026-04-27T11:55:05.124020+00:00"
+}

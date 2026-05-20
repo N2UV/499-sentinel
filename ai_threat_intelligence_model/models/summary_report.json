@@ -1,0 +1,127 @@
+{
+  "config": {
+    "datasets_dir": "..\\Datasets",
+    "model_dir": "models",
+    "scaler": "standard",
+    "max_samples": null,
+    "attack_min_samples": 200,
+    "attack_top_n": null,
+    "threshold_recall": 0.8
+  },
+  "dataset_shape": {
+    "train": {
+      "rows": 175341,
+      "features": 39
+    },
+    "test": {
+      "rows": 82332,
+      "features": 39
+    },
+    "sources": [
+      "unsw_nb15"
+    ]
+  },
+  "binary": {
+    "best_model": "hist_gradient_boosting",
+    "macro_f1": 0.8987502032134962,
+    "test_set_metrics": {
+      "accuracy": 0.8571150949812952,
+      "malicious_precision": 0.8025670608595328,
+      "malicious_recall": 0.9820877084620135,
+      "malicious_f1": 0.8832982818142138,
+      "macro_f1": 0.8495414052353248,
+      "weighted_f1": 0.852957601801123,
+      "roc_auc": 0.9571364491642441,
+      "threshold": 0.66,
+      "threshold_mode": "balanced",
+      "report": "              precision    recall  f1-score   support\n\n           0       0.97      0.70      0.82     37000\n           1       0.80      0.98      0.88     45332\n\n    accuracy                           0.86     82332\n   macro avg       0.89      0.84      0.85     82332\nweighted avg       0.88      0.86      0.85     82332\n"
+    },
+    "thresholds": {
+      "default": {
+        "threshold": 0.5,
+        "malicious_precision": 0.9185401909454881,
+        "malicious_recall": 0.9996229418911559,
+        "malicious_f1": 0.9573678403049454,
+        "macro_f1": 0.9263259642070728
+      },
+      "balanced": {
+        "threshold": 0.66,
+        "malicious_precision": 0.9584046978223636,
+        "malicious_recall": 0.9846244082282458,
+        "malicious_f1": 0.9713376454299353,
+        "macro_f1": 0.9537793666980457
+      },
+      "high_recall": {
+        "threshold": 0.05,
+        "malicious_precision": 0.9051230518372455,
+        "malicious_recall": 1.0,
+        "malicious_f1": 0.9501990445859873,
+        "macro_f1": 0.9122288820276403
+      },
+      "min_recall_target": 0.8,
+      "high_recall_feasible": true
+    }
+  },
+  "attack_type_setup": {
+    "mode": "min_samples=200",
+    "coverage_ratio": 0.9989433604780383,
+    "kept_classes": 9,
+    "absorbed_classes": [
+      "worms"
+    ]
+  },
+  "specialists_trained": [
+    {
+      "source": "unsw_nb15",
+      "rows": 257673,
+      "binary_best_model": "hist_gradient_boosting",
+      "binary_macro_f1": 0.8987502032134962,
+      "attack_best_model": "hist_gradient_boosting",
+      "attack_macro_f1": 0.5232624879269332,
+      "attack_coverage_ratio": 0.9989433604780383,
+      "thresholds": {
+        "default": {
+          "threshold": 0.5,
+          "malicious_precision": 0.7449729534206935,
+          "malicious_recall": 0.9995146916085768,
+          "malicious_f1": 0.8536734713102786,
+          "macro_f1": 0.7941010107487114
+        },
+        "balanced": {
+          "threshold": 0.78,
+          "malicious_precision": 0.8907751650794342,
+          "malicious_recall": 0.9016809317921115,
+          "malicious_f1": 0.8961948716824346,
+          "macro_f1": 0.8836342320833033
+        },
+        "high_recall": {
+          "threshold": 0.05,
+          "malicious_precision": 0.7120283982031226,
+          "malicious_recall": 1.0,
+          "malicious_f1": 0.8317950788087854,
+          "macro_f1": 0.7512189204987771
+        },
+        "min_recall_target": 0.8,
+        "high_recall_feasible": true
+      },
+      "expected_columns_count": 39
+    }
+  ],
+  "router_evaluation": {
+    "explicit_accuracy": 1.0,
+    "inferred_accuracy": 1.0,
+    "delta": 0.0,
+    "low_confidence_count": 0,
+    "fallback_count": 0,
+    "evaluated_rows": 3000,
+    "specialists": [
+      "unsw_nb15"
+    ],
+    "confusion_matrix": {
+      "unsw_nb15": {
+        "unsw_nb15": 3000
+      },
+      "none": {}
+    }
+  }
+}

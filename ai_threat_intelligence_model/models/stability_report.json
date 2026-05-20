@@ -1,0 +1,21 @@
+{
+  "data_source": "UNSW-NB15 (train+test CSV)",
+  "readiness_checks": [
+    {
+      "name": "specialists_trained",
+      "pass": true,
+      "detail": "registered: ['unsw_nb15']"
+    },
+    {
+      "name": "router_explicit_accuracy_ge_0.95",
+      "pass": true,
+      "detail": "explicit_accuracy = 1.0000"
+    },
+    {
+      "name": "enrichment_zero_errors_and_fully_accounted",
+      "pass": true,
+      "detail": "errors=0  accounted=9/9"
+    }
+  ],
+  "ready_for_next_specialist": true
+}

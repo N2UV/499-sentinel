@@ -1,0 +1,15 @@
+# Pinned to 1.7.2 to match the sklearn version used to train the joblib
+# pipelines under ``models/``.  Loading a model saved with 1.7.2 in a
+# 1.8.x runtime triggers ``AttributeError: 'SimpleImputer' has no
+# attribute '_fill_dtype'``.
+scikit-learn==1.7.2
+joblib
+requests
+flask
+flask_cors
+pandas
+numpy
+supabase>=2.5.0,<3.0.0
+python-dotenv>=1.0.0
+bcrypt>=4.0.0
+PyJWT>=2.8.0,<3.0.0

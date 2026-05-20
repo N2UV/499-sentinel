@@ -1,0 +1,7 @@
+{
+  "binary_best_model": "hist_gradient_boosting",
+  "binary_top_features": [],
+  "attack_best_model": "hist_gradient_boosting",
+  "attack_top_features": [],
+  "note": "Internal debugging artifact. Not for analyst-facing output. Human-readable explanations are produced by the explainer module."
+}
